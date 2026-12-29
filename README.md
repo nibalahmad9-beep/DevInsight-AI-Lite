@@ -8,7 +8,7 @@
 - Student ID: 202310540
 - University: Jadara University
 - Major: Software Engineering
-- GitHub Username: YOUR_USERNAME
+- GitHub Username: nibalahmad9-beep
 
 ## Project Description
 
@@ -109,3 +109,34 @@ More details are available in
 ## Week 1 Source Code
 
 [View Source Code](src/)
+
+
+---
+
+# Week 2 - Requirements and Design
+
+## Objective
+
+Define the software requirements and system
+architecture for DevInsight AI Lite.
+
+## Documentation
+
+- [Software Requirements Specification](docs/week2/SRS.md)
+- [User Stories and Acceptance Criteria](docs/week2/user_stories.md)
+- [Use Case Diagram](docs/week2/use_case.md)
+- [Entity Relationship Diagram](docs/week2/ERD.md)
+- [System Architecture](docs/week2/architecture.md)
+- [Product Backlog](docs/week2/backlog.md)
+- [Requirements Traceability Matrix](docs/week2/traceability.md)
+
+## Project Management
+
+- [GitHub Issues](https://github.com/nibalahmad9-beep/DevInsight-AI-Lite/issues)
+
+## Tools
+
+- Visual Studio Code
+- GitHub
+- Markdown
+- Mermaid
