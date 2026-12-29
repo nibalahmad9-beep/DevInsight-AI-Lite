@@ -144,3 +144,49 @@ architecture for DevInsight AI Lite.
 ## Week 2 - Project Board
 
 [View Project Board](https://github.com/users/nibalahmad9-beep/projects/1/views/1)
+
+---
+
+# Week 3 - Backend and Database
+
+## Objective
+
+Develop a REST API with persistent database
+storage using FastAPI and SQLAlchemy.
+
+## Implemented Features
+
+- Database connection
+- Database relationships
+- CRUD operations
+- Input validation
+- Error handling
+- Swagger API documentation
+
+## Backend Files
+
+- [Database Connection](backend/database.py)
+- [Database Models](backend/models.py)
+- [Validation Schemas](backend/schemas.py)
+- [CRUD Operations](backend/crud.py)
+- [FastAPI Application](backend/main.py)
+
+## Documentation
+
+[Week 3 API Documentation](docs/week3/API_Documentation.md)
+
+## Installation
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## Run Server
+
+```bash
+python -m uvicorn backend.main:app --reload
+```
+
+## Swagger UI
+
+http://127.0.0.1:8000/docs
