@@ -140,3 +140,7 @@ architecture for DevInsight AI Lite.
 - GitHub
 - Markdown
 - Mermaid
+
+## Week 2 - Project Board
+
+[View Project Board](https://github.com/users/nibalahmad9-beep/projects/1/views/1)
