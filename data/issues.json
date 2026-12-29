@@ -1,0 +1,32 @@
+[
+    {
+        "id": 1,
+        "title": "Login Error",
+        "priority": "High",
+        "status": "Open"
+    },
+    {
+        "id": 2,
+        "title": "Slow Website",
+        "priority": "Medium",
+        "status": "Open"
+    },
+    {
+        "id": 3,
+        "title": "Button Not Working",
+        "priority": "Low",
+        "status": "Closed"
+    },
+    {
+        "id": 4,
+        "title": "Database Error",
+        "priority": "High",
+        "status": "Open"
+    },
+    {
+        "id": 5,
+        "title": "Wrong Password Message",
+        "priority": "Low",
+        "status": "Closed"
+    }
+]

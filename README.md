@@ -1,0 +1,111 @@
+# DevInsight AI Lite
+
+## Week 1 - Python Foundations
+
+### Student Information
+
+- Name: Nibal Ahmad Saleh Jaber
+- Student ID: 202310540
+- University: Jadara University
+- Major: Software Engineering
+- GitHub Username: YOUR_USERNAME
+
+## Project Description
+
+This project is a Python Issue-Processing Utility
+developed as part of the field training program.
+
+The application reads software issue records,
+validates their information, searches and sorts
+issues, and generates a useful summary.
+
+## Features
+
+- Read issues from a JSON file.
+- Validate issue information.
+- Prevent duplicate IDs.
+- Search issues by title.
+- Sort issues by priority.
+- Generate issue statistics.
+- Handle file errors and invalid JSON.
+
+## Technologies Used
+
+- Python
+- JSON
+- Visual Studio Code
+
+## Programming Concepts
+
+- Object-Oriented Programming
+- Functions
+- Modules
+- Lists
+- Dictionaries
+- Sets
+- Exception Handling
+
+## Project Structure
+
+- src/main.py: Main application.
+- src/issue.py: Issue class.
+- src/operations.py: Processing functions.
+- data/issues.json: Sample data.
+- docs/complexity.md: Complexity analysis.
+
+## Installation
+
+1. Install Python 3.10 or later.
+2. Open the project folder in VS Code.
+3. Create a virtual environment.
+
+    python -m venv .venv
+
+## How to Run
+
+Run the following command from the project folder
+on Windows.
+
+    .\.venv\Scripts\python.exe src\main.py
+
+No external libraries are required.
+
+## Sample Input
+
+Search keyword:
+
+    error
+
+## Expected Output
+
+    Total Issues: 5
+    Open Issues: 3
+    Closed Issues: 2
+
+Search Results:
+
+    Login Error
+    Database Error
+
+## Validation Test Cases
+
+- Empty list: Display zero issues.
+- Missing title: Reject the record.
+- Duplicate ID: Reject the duplicate.
+- Invalid priority: Reject the record.
+- Invalid status: Reject the record.
+- Invalid JSON: Display an error message.
+
+## Big-O Complexity
+
+The summary operation has O(n) time complexity
+because it visits every issue once.
+
+Its extra space complexity is O(1).
+
+More details are available in
+[Complexity Analysis](docs/complexity.md).
+
+## Week 1 Source Code
+
+[View Source Code](src/)
