@@ -1,0 +1,31 @@
+text,category
+Browser becomes unresponsive,Performance
+System response is delayed,Performance
+Incorrect date format in report,Other
+Slow performance after recent update,Performance
+Missing records in database,Database
+API response is delayed,Performance
+Session expires unexpectedly,Authentication
+Authentication service unavailable,Authentication
+Save button is hidden,User Interface
+Incorrect currency conversion,Other
+Dashboard layout is incorrect,User Interface
+Application update failed,Other
+Database file is corrupted,Database
+Website design breaks on small screens,User Interface
+Database schema mismatch,Database
+Application startup is delayed,Performance
+Incorrect calculation in invoice,Other
+Password recovery email not received,Authentication
+Database migration failed,Database
+Form fields are misaligned,User Interface
+User registration fails,Authentication
+Account is locked after login attempts,Authentication
+File upload fails,Other
+Memory usage increases continuously,Performance
+Profile picture is distorted,User Interface
+Application crashes unexpectedly,Other
+Database backup failed,Database
+Authentication token expired,Authentication
+Unable to commit transaction,Database
+Dropdown menu does not open,User Interface

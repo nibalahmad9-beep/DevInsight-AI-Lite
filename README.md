@@ -236,3 +236,69 @@ python -m uvicorn backend.main:app --reload
 Open the application at:
 
 http://127.0.0.1:8000/dashboard
+
+---
+
+# Week 5 - Applied Machine Learning
+
+## Objective
+
+Develop a machine learning classifier to
+automatically categorize software issues.
+
+## Machine Learning Technologies
+
+- TF-IDF
+- Logistic Regression
+- Scikit-learn
+- Pandas
+- Joblib
+- Matplotlib
+- Seaborn
+
+## Dataset
+
+- Total Samples: 150
+- Training Samples: 120
+- Testing Samples: 30
+- Categories: 5
+- Data Source: Synthetic educational examples
+
+## Model Performance
+
+| Metric | Result |
+|---|---:|
+| Baseline Accuracy | 20.00% |
+| Accuracy | 86.67% |
+| Weighted Precision | 89.17% |
+| Weighted Recall | 86.67% |
+| Weighted F1 Score | 86.95% |
+
+## Performance Visualization
+
+![Performance Chart](ml/results/performance_chart.png)
+
+## Confusion Matrix
+
+![Confusion Matrix](ml/results/confusion_matrix.png)
+
+## Machine Learning Files
+
+- [Dataset](data/issues_dataset.csv)
+- [Training Model](ml/train_model.py)
+- [Prediction Script](ml/predict.py)
+- [Evaluation Results](ml/results/evaluation.txt)
+- [Error Analysis](ml/results/errors.csv)
+- [ML Documentation](docs/week5/ML_Documentation.md)
+
+## Train Model
+
+```bash
+python ml/train_model.py
+```
+
+## Test Predictions
+
+```bash
+python ml/predict.py
+```

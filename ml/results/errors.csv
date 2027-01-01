@@ -1,0 +1,5 @@
+Text,Actual,Predicted
+Authentication service unavailable,Authentication,Other
+Application startup is delayed,Performance,Other
+Password recovery email not received,Authentication,Other
+Application crashes unexpectedly,Other,Performance

@@ -1,0 +1,151 @@
+text,category
+Cannot login to my account,Authentication
+Password reset link is not working,Authentication
+Invalid login credentials,Authentication
+User authentication failed,Authentication
+Cannot create a new account,Authentication
+Login page rejects correct password,Authentication
+Session expires unexpectedly,Authentication
+Account is locked after login attempts,Authentication
+Email verification failed,Authentication
+Unable to reset my password,Authentication
+Authentication token expired,Authentication
+Login request returns unauthorized,Authentication
+User cannot logout properly,Authentication
+Incorrect password message appears,Authentication
+Authentication service unavailable,Authentication
+Two factor authentication failed,Authentication
+Verification code is not accepted,Authentication
+Cannot access account after registration,Authentication
+Login session is not maintained,Authentication
+Password recovery email not received,Authentication
+User registration fails,Authentication
+Access denied after signing in,Authentication
+Account verification link expired,Authentication
+Unable to change account password,Authentication
+User is logged out automatically,Authentication
+Login using Google failed,Authentication
+Authentication error after password change,Authentication
+Remember me option does not work,Authentication
+User permissions are incorrect after login,Authentication
+Sign in redirects back to login page,Authentication
+Database connection failed,Database
+Unable to insert records,Database
+SQL query returns an error,Database
+Database server is unavailable,Database
+Failed to update database records,Database
+Cannot delete a database record,Database
+Database table does not exist,Database
+Foreign key constraint failed,Database
+Duplicate primary key detected,Database
+Database migration failed,Database
+Unable to retrieve stored data,Database
+Database connection timeout,Database
+SQL syntax error,Database
+Data is not saved after submission,Database
+Missing records in database,Database
+Database file is corrupted,Database
+Cannot create database tables,Database
+Database transaction failed,Database
+Invalid database configuration,Database
+Database connection refused,Database
+Records disappear after server restart,Database
+Database relationship is incorrect,Database
+Unable to execute database query,Database
+Column does not exist in table,Database
+Unique constraint violation,Database
+Database backup failed,Database
+Data duplication in customer table,Database
+Database schema mismatch,Database
+Unable to commit transaction,Database
+Database is locked during update,Database
+Submit button is not working,User Interface
+Navigation menu is missing,User Interface
+Page layout is broken,User Interface
+Text overlaps with images,User Interface
+Button color is incorrect,User Interface
+Image is not displayed,User Interface
+Dropdown menu does not open,User Interface
+Form fields are misaligned,User Interface
+Dashboard layout is incorrect,User Interface
+Mobile screen layout is broken,User Interface
+Font size is too small,User Interface
+Icons are missing from navigation bar,User Interface
+Sidebar does not open,User Interface
+Table columns are overlapping,User Interface
+Page footer is misplaced,User Interface
+Search button is invisible,User Interface
+Popup window does not close,User Interface
+Website colors are incorrect,User Interface
+Checkbox cannot be selected,User Interface
+Form labels are missing,User Interface
+Header covers page content,User Interface
+Screen elements are not responsive,User Interface
+Modal dialog appears outside screen,User Interface
+Text is difficult to read,User Interface
+Menu items are not aligned,User Interface
+Save button is hidden,User Interface
+Input box is too narrow,User Interface
+Profile picture is distorted,User Interface
+Dashboard cards overlap each other,User Interface
+Website design breaks on small screens,User Interface
+Website is loading slowly,Performance
+Application takes too long to start,Performance
+Server response time is high,Performance
+Page loading takes several seconds,Performance
+High CPU usage during execution,Performance
+Application consumes too much memory,Performance
+System freezes during processing,Performance
+Slow response when searching,Performance
+Dashboard takes too long to load,Performance
+Application becomes slow with many users,Performance
+Large files take too long to upload,Performance
+Server performance decreases under load,Performance
+System response is delayed,Performance
+Application is running slowly,Performance
+Memory usage increases continuously,Performance
+Browser becomes unresponsive,Performance
+Report generation is too slow,Performance
+API response is delayed,Performance
+Website freezes during navigation,Performance
+High memory consumption detected,Performance
+Application startup is delayed,Performance
+Processing large datasets is slow,Performance
+Page rendering takes too long,Performance
+Server cannot handle high traffic,Performance
+Slow loading of dashboard statistics,Performance
+File download speed is very low,Performance
+Application hangs during execution,Performance
+Excessive resource consumption,Performance
+System becomes unresponsive under pressure,Performance
+Slow performance after recent update,Performance
+Email notification is not received,Other
+Application installation failed,Other
+Incorrect date format in report,Other
+Exported PDF file is empty,Other
+File format is not supported,Other
+Email service is unavailable,Other
+Incorrect calculation in invoice,Other
+Application crashes unexpectedly,Other
+Download produces an empty file,Other
+Notification sound is missing,Other
+Report contains incorrect information,Other
+File upload fails,Other
+Printing does not work,Other
+Application update failed,Other
+Incorrect currency conversion,Other
+System displays wrong date,Other
+External service integration failed,Other
+Unable to generate PDF report,Other
+Email attachment is missing,Other
+Application configuration error,Other
+File cannot be opened,Other
+Incorrect total amount calculation,Other
+Notification is sent twice,Other
+Export to Excel failed,Other
+Report generation produces incorrect values,Other
+Application closes without warning,Other
+Unsupported document type,Other
+Time zone is incorrect,Other
+File attachment cannot be downloaded,Other
+Unexpected error during installation,Other

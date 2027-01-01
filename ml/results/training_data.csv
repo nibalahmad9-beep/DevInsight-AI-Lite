@@ -1,0 +1,121 @@
+text,category
+Application installation failed,Other
+Database connection refused,Database
+Cannot login to my account,Authentication
+Application takes too long to start,Performance
+Invalid database configuration,Database
+Sidebar does not open,User Interface
+Access denied after signing in,Authentication
+Invalid login credentials,Authentication
+Incorrect password message appears,Authentication
+Table columns are overlapping,User Interface
+System becomes unresponsive under pressure,Performance
+Database is locked during update,Database
+User is logged out automatically,Authentication
+Time zone is incorrect,Other
+Database connection timeout,Database
+Screen elements are not responsive,User Interface
+User permissions are incorrect after login,Authentication
+Database relationship is incorrect,Database
+Header covers page content,User Interface
+Unsupported document type,Other
+Database connection failed,Database
+Website colors are incorrect,User Interface
+Page loading takes several seconds,Performance
+Page footer is misplaced,User Interface
+Database transaction failed,Database
+Account verification link expired,Authentication
+Unique constraint violation,Database
+Authentication error after password change,Authentication
+Database server is unavailable,Database
+Duplicate primary key detected,Database
+User authentication failed,Authentication
+Email verification failed,Authentication
+Notification is sent twice,Other
+Export to Excel failed,Other
+Cannot create a new account,Authentication
+Checkbox cannot be selected,User Interface
+Email attachment is missing,Other
+Icons are missing from navigation bar,User Interface
+File download speed is very low,Performance
+Cannot delete a database record,Database
+Application consumes too much memory,Performance
+Login using Google failed,Authentication
+Slow loading of dashboard statistics,Performance
+SQL syntax error,Database
+Excessive resource consumption,Performance
+File cannot be opened,Other
+Form labels are missing,User Interface
+Slow response when searching,Performance
+Application closes without warning,Other
+Website is loading slowly,Performance
+Download produces an empty file,Other
+Password reset link is not working,Authentication
+Unexpected error during installation,Other
+Popup window does not close,User Interface
+Button color is incorrect,User Interface
+Application hangs during execution,Performance
+Two factor authentication failed,Authentication
+Unable to insert records,Database
+Verification code is not accepted,Authentication
+Notification sound is missing,Other
+File attachment cannot be downloaded,Other
+Application configuration error,Other
+Large files take too long to upload,Performance
+File format is not supported,Other
+Image is not displayed,User Interface
+Dashboard cards overlap each other,User Interface
+Text overlaps with images,User Interface
+Sign in redirects back to login page,Authentication
+Website freezes during navigation,Performance
+Search button is invisible,User Interface
+Cannot create database tables,Database
+Application becomes slow with many users,Performance
+User cannot logout properly,Authentication
+Application is running slowly,Performance
+External service integration failed,Other
+Unable to generate PDF report,Other
+Unable to change account password,Authentication
+Submit button is not working,User Interface
+Server response time is high,Performance
+Records disappear after server restart,Database
+Remember me option does not work,Authentication
+Input box is too narrow,User Interface
+High CPU usage during execution,Performance
+Page rendering takes too long,Performance
+Foreign key constraint failed,Database
+High memory consumption detected,Performance
+Failed to update database records,Database
+Processing large datasets is slow,Performance
+Font size is too small,User Interface
+Unable to reset my password,Authentication
+System displays wrong date,Other
+Printing does not work,Other
+SQL query returns an error,Database
+Navigation menu is missing,User Interface
+Email service is unavailable,Other
+Data duplication in customer table,Database
+Server performance decreases under load,Performance
+Report generation produces incorrect values,Other
+Exported PDF file is empty,Other
+Unable to retrieve stored data,Database
+Login page rejects correct password,Authentication
+Unable to execute database query,Database
+Data is not saved after submission,Database
+Column does not exist in table,Database
+Login request returns unauthorized,Authentication
+Text is difficult to read,User Interface
+Login session is not maintained,Authentication
+Mobile screen layout is broken,User Interface
+Dashboard takes too long to load,Performance
+Cannot access account after registration,Authentication
+Page layout is broken,User Interface
+Email notification is not received,Other
+Menu items are not aligned,User Interface
+Modal dialog appears outside screen,User Interface
+Server cannot handle high traffic,Performance
+Incorrect total amount calculation,Other
+Report contains incorrect information,Other
+Report generation is too slow,Performance
+Database table does not exist,Database
+System freezes during processing,Performance

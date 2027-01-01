@@ -1,0 +1,25 @@
+DevInsight AI Lite
+Machine Learning Evaluation
+
+Dataset Size: 150
+Training Size: 120
+Testing Size: 30
+Random State: 42
+
+Baseline Accuracy: 20.00%
+Accuracy: 86.67%
+Precision: 89.17%
+Recall: 86.67%
+F1 Score: 86.95%
+
+                precision    recall  f1-score   support
+
+Authentication       1.00      0.67      0.80         6
+      Database       1.00      1.00      1.00         6
+         Other       0.62      0.83      0.71         6
+   Performance       0.83      0.83      0.83         6
+User Interface       1.00      1.00      1.00         6
+
+      accuracy                           0.87        30
+     macro avg       0.89      0.87      0.87        30
+  weighted avg       0.89      0.87      0.87        30
