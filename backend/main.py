@@ -1,3 +1,10 @@
+from .permissions import (
+    require_user,
+    require_admin,
+    require_issue_owner
+)
+
+from .models import User
 from contextlib import asynccontextmanager
 
 from fastapi import (
@@ -105,20 +112,20 @@ def health_check():
 )
 def create_issue(
     issue: schemas.IssueCreate,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    user: User = Depends(require_user)
 ):
 
     return crud.create_issue(
         db,
         issue,
-        app.state.demo_user_id
+        user.user_id
     )
-
-
 # 2. Get All Issues
 @app.get(
     "/issues",
-    response_model=list[schemas.IssueResponse]
+    response_model=list[schemas.IssueResponse],
+    dependencies=[Depends(require_user)]
 )
 def get_all_issues(
     db: Session = Depends(get_db)
@@ -126,21 +133,18 @@ def get_all_issues(
 
     return crud.get_issues(db)
 
-
 # 3. Get Issue By ID
 @app.get(
     "/issues/{issue_id}",
-    response_model=schemas.IssueResponse
+    response_model=schemas.IssueResponse,
+    dependencies=[Depends(require_user)]
 )
 def get_issue(
     issue_id: int = Path(gt=0),
     db: Session = Depends(get_db)
 ):
 
-    issue = crud.get_issue(
-        db,
-        issue_id
-    )
+    issue = crud.get_issue(db, issue_id)
 
     if issue is None:
 
@@ -160,36 +164,38 @@ def get_issue(
 def update_issue(
     issue: schemas.IssueUpdate,
     issue_id: int = Path(gt=0),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    user: User = Depends(require_user),
+    existing=Depends(require_issue_owner)
 ):
 
-    updated_issue = crud.update_issue(
+    if (
+        user.role != "Administrator"
+        and issue.status != existing.status
+    ):
+
+        raise HTTPException(
+            status_code=403,
+            detail="Only administrators can change status"
+        )
+
+    return crud.update_issue(
         db,
         issue_id,
         issue
     )
 
-    if updated_issue is None:
-
-        raise HTTPException(
-            status_code=404,
-            detail="Issue not found"
-        )
-
-    return updated_issue
-
-
 # 5. Delete Issue
-@app.delete("/issues/{issue_id}")
+@app.delete(
+    "/issues/{issue_id}",
+    dependencies=[Depends(require_admin)]
+)
 def delete_issue(
     issue_id: int = Path(gt=0),
     db: Session = Depends(get_db)
 ):
 
-    deleted = crud.delete_issue(
-        db,
-        issue_id
-    )
+    deleted = crud.delete_issue(db, issue_id)
 
     if not deleted:
 
@@ -224,3 +230,11 @@ app.mount(
 
 # Connect Web Pages
 app.include_router(web_router)
+
+# =====================================
+# Week 6 - Authentication
+# =====================================
+
+from .auth import router as auth_router
+
+app.include_router(auth_router)

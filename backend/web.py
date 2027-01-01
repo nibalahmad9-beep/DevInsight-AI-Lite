@@ -16,9 +16,25 @@ from .database import get_db
 
 from . import crud, schemas
 
+from .ai_service import predict_category
 
+from .similarity import find_duplicates
+
+from .models import Category, DuplicateSuggestion
+
+from .auth import get_current_user
+
+from .permissions import (
+    require_user,
+    require_admin,
+    require_issue_owner
+)
+
+from fastapi import HTTPException
 # Create Web Router
-router = APIRouter()
+router = APIRouter(
+    dependencies=[Depends(require_user)]
+)
 
 
 # Templates Directory
@@ -33,7 +49,12 @@ templates = Jinja2Templates(
 MESSAGES = {
     "created": "Issue created successfully.",
     "updated": "Issue updated successfully.",
-    "deleted": "Issue deleted successfully."
+    "deleted": "Issue deleted successfully.",
+
+    "duplicate": (
+        "Issue saved successfully. "
+        "AI detected a possible duplicate issue."
+    )
 }
 
 
@@ -153,6 +174,7 @@ def create_page(request: Request):
 
 
 # Save New Issue
+# Save New Issue
 @router.post("/dashboard/create")
 def create_issue(
     request: Request,
@@ -161,6 +183,15 @@ def create_issue(
     priority: str = Form(""),
     db: Session = Depends(get_db)
 ):
+
+    user = get_current_user(request, db)
+
+    if user is None:
+
+        return RedirectResponse(
+            url="/login",
+            status_code=303
+        )
 
     form = {
         "title": title,
@@ -172,11 +203,93 @@ def create_issue(
 
         issue_data = schemas.IssueCreate(**form)
 
-        crud.create_issue(
-            db,
-            issue_data,
-            request.app.state.demo_user_id
+        # Get existing issues
+        existing_issues = crud.get_issues(db)
+
+        # AI Classification
+        text = (
+            issue_data.title + " " +
+            issue_data.description
         )
+
+        try:
+
+            prediction = predict_category(text)
+
+            category_name = prediction["category"]
+
+        except Exception:
+
+            category_name = None
+
+        # Duplicate Detection
+        duplicates = find_duplicates(
+            issue_data.title,
+            issue_data.description,
+            existing_issues
+        )
+
+        # Find or create category
+        category = None
+
+        if category_name:
+
+            category = (
+                db.query(Category)
+                .filter(
+                    Category.category_name == category_name
+                )
+                .first()
+            )
+
+            if category is None:
+
+                category = Category(
+                    category_name=category_name,
+                    description="AI generated category"
+                )
+
+                db.add(category)
+                db.flush()
+
+        # Create issue
+        from .models import Issue
+
+        new_issue = Issue(
+            title=issue_data.title,
+            description=issue_data.description,
+            priority=issue_data.priority,
+            status="Open",
+            user_id=user.user_id,
+            category_id=(
+                category.category_id
+                if category else None
+            )
+        )
+
+        db.add(new_issue)
+
+        db.flush()
+
+        # Save duplicate suggestions
+        for item in duplicates:
+
+            suggestion = DuplicateSuggestion(
+                source_issue_id=new_issue.issue_id,
+                candidate_issue_id=item["issue_id"],
+                similarity_score=item["similarity_score"]
+            )
+
+            db.add(suggestion)
+
+        db.commit()
+
+        if duplicates:
+
+            return RedirectResponse(
+                url="/dashboard?message=duplicate",
+                status_code=303
+            )
 
         return RedirectResponse(
             url="/dashboard?message=created",
@@ -190,10 +303,7 @@ def create_issue(
             name="create.html",
             context={
                 "form": form,
-                "error": (
-                    "Please enter a valid title, "
-                    "description and priority."
-                )
+                "error": "Please enter valid issue information."
             },
             status_code=422
         )
@@ -230,17 +340,71 @@ def issue_details(
             status_code=303
         )
 
+    # Get similar issues
+    suggestions = (
+        db.query(DuplicateSuggestion)
+        .filter(
+            (DuplicateSuggestion.source_issue_id == issue_id)
+            |
+            (DuplicateSuggestion.candidate_issue_id == issue_id)
+        )
+        .order_by(
+            DuplicateSuggestion.similarity_score.desc()
+        )
+        .all()
+    )
+
+    duplicates = []
+
+    seen_ids = set()
+
+    for suggestion in suggestions:
+
+        if suggestion.source_issue_id == issue_id:
+
+            similar_id = suggestion.candidate_issue_id
+
+        else:
+
+            similar_id = suggestion.source_issue_id
+
+        if similar_id in seen_ids:
+            continue
+
+        similar_issue = crud.get_issue(
+            db,
+            similar_id
+        )
+
+        if similar_issue:
+
+            seen_ids.add(similar_id)
+
+            duplicates.append({
+
+                "issue_id": similar_issue.issue_id,
+
+                "title": similar_issue.title,
+
+                "similarity": round(
+                    suggestion.similarity_score * 100,
+                    2
+                )
+            })
+
     return templates.TemplateResponse(
         request=request,
         name="details.html",
         context={
-            "issue": issue
+            "issue": issue,
+            "duplicates": duplicates
         }
     )
-
-
 # Display Edit Page
-@router.get("/dashboard/{issue_id}/edit")
+@router.get(
+    "/dashboard/{issue_id}/edit",
+    dependencies=[Depends(require_issue_owner)]
+)
 def edit_page(
     request: Request,
     issue_id: int,
@@ -267,7 +431,10 @@ def edit_page(
 
 
 # Update Issue
-@router.post("/dashboard/{issue_id}/edit")
+@router.post(
+    "/dashboard/{issue_id}/edit",
+    dependencies=[Depends(require_issue_owner)]
+)
 def update_issue(
     request: Request,
     issue_id: int,
@@ -297,6 +464,15 @@ def update_issue(
     try:
 
         issue_data = schemas.IssueUpdate(**form)
+        if (
+            request.state.user.role != "Administrator"
+            and issue_data.status != issue.status
+        ):
+
+            raise HTTPException(
+                status_code=403,
+                detail="Only administrators can change status"
+            )
 
         updated_issue = crud.update_issue(
             db,
@@ -340,7 +516,10 @@ def update_issue(
 
 
 # Delete Issue
-@router.post("/dashboard/{issue_id}/delete")
+@router.post(
+    "/dashboard/{issue_id}/delete",
+    dependencies=[Depends(require_admin)]
+)
 def delete_issue(
     issue_id: int,
     db: Session = Depends(get_db)

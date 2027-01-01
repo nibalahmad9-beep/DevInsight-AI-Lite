@@ -101,6 +101,7 @@
                 <tr>
                     <th>ID</th>
                     <th>Title</th>
+                    <th>AI Category</th>
                     <th>Priority</th>
                     <th>Status</th>
                     <th>Actions</th>
@@ -116,6 +117,23 @@
                     <td>#{{ issue.issue_id }}</td>
 
                     <td>{{ issue.title }}</td>
+                    <td>
+
+    {% if issue.category %}
+
+        <span class="ai-category">
+            {{ issue.category.category_name }}
+        </span>
+
+    {% else %}
+
+        <span class="unclassified">
+            Unclassified
+        </span>
+
+    {% endif %}
+
+</td>
 
                     <td>
                         <span class="badge {{ issue.priority|lower }}">
@@ -135,21 +153,32 @@
                            href="/dashboard/{{ issue.issue_id }}">
                             View
                         </a>
+{% if request.state.user.role == "Administrator"
+      or request.state.user.user_id == issue.user_id %}
 
-                        <a class="edit"
-                           href="/dashboard/{{ issue.issue_id }}/edit">
-                            Edit
-                        </a>
+    <a class="edit"
+       href="/dashboard/{{ issue.issue_id }}/edit">
+        Edit
+    </a>
 
-                        <form method="post"
-                              action="/dashboard/{{ issue.issue_id }}/delete"
-                              onsubmit="return confirm('Delete this issue?')">
+{% endif %}
 
-                            <button type="submit" class="delete">
-                                Delete
-                            </button>
 
-                        </form>
+{% if request.state.user.role == "Administrator" %}
+
+    <form method="post"
+          action="/dashboard/{{ issue.issue_id }}/delete"
+          onsubmit="return confirm('Delete this issue?')">
+
+        <button type="submit" class="delete">
+            Delete
+        </button>
+
+    </form>
+
+{% endif %}
+
+
 
                     </td>
 
@@ -158,7 +187,7 @@
                 {% else %}
 
                 <tr>
-                    <td colspan="5" class="empty">
+                    <td colspan="6" class="empty">
                         No issues found.
                     </td>
                 </tr>

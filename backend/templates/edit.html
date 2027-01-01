@@ -43,18 +43,35 @@
 
         </select>
 
-        <label for="status">Status</label>
+       {% if request.state.user.role == "Administrator" %}
 
-        <select id="status" name="status">
+<label for="status">Status</label>
 
-            {% for s in ["Open", "Closed"] %}
+<select id="status" name="status">
 
-            <option value="{{ s }}"
-                {% if form.status == s %}selected{% endif %}>
-                {{ s }}
-            </option>
+    {% for s in ["Open", "Closed"] %}
 
-            {% endfor %}
+    <option value="{{ s }}"
+        {% if form.status == s %}selected{% endif %}>
+        {{ s }}
+    </option>
+
+    {% endfor %}
+
+</select>
+
+{% else %}
+
+<p>
+    <strong>Status:</strong>
+    {{ issue.status }}
+</p>
+
+<input type="hidden"
+       name="status"
+       value="{{ issue.status }}">
+
+{% endif %}
 
         </select>
 

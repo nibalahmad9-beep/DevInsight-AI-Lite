@@ -21,10 +21,42 @@
         </div>
 
         <nav>
-            <a href="/dashboard">Dashboard</a>
-            <a href="/dashboard/create">New Issue</a>
-            <a href="/docs">API Docs</a>
-        </nav>
+
+    {% if request.cookies.get("access_token") %}
+
+        <a href="/dashboard">
+            Dashboard
+        </a>
+
+        <a href="/dashboard/create">
+            New Issue
+        </a>
+
+        <a href="/docs">
+            API Docs
+        </a>
+
+        <form method="post" action="/logout">
+
+            <button type="submit" class="logout-btn">
+                Logout
+            </button>
+
+        </form>
+
+    {% else %}
+
+        <a href="/login">
+            Login
+        </a>
+
+        <a href="/register">
+            Register
+        </a>
+
+    {% endif %}
+
+</nav>
 
     </header>
 

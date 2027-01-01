@@ -33,6 +33,24 @@
     </p>
 
     <p>
+        <strong>AI Category:</strong>
+
+        {% if issue.category %}
+
+            <span class="ai-category">
+                {{ issue.category.category_name }}
+            </span>
+
+        {% else %}
+
+            <span class="unclassified">
+                Unclassified
+            </span>
+
+        {% endif %}
+    </p>
+
+    <p>
         <strong>Created:</strong>
         {{ issue.created_at.strftime("%Y-%m-%d %H:%M") }} UTC
     </p>
@@ -41,13 +59,71 @@
         <strong>Last Updated:</strong>
         {{ issue.updated_at.strftime("%Y-%m-%d %H:%M") }} UTC
     </p>
+<hr>
 
+<div class="similarity-section">
+
+    <h3>AI Duplicate Detection</h3>
+
+    {% if duplicates %}
+
+        <div class="duplicate-alert">
+            Possible duplicate issues detected.
+        </div>
+
+        {% for item in duplicates %}
+
+            <div class="similarity-card">
+
+                <div class="similarity-header">
+
+                    <a href="/dashboard/{{ item.issue_id }}">
+
+                        #{{ item.issue_id }} - {{ item.title }}
+
+                    </a>
+
+                    <span class="similarity-percent">
+
+                        {{ item.similarity }}%
+
+                    </span>
+
+                </div>
+
+                <progress
+                    class="similarity-bar"
+                    value="{{ item.similarity }}"
+                    max="100"
+                    aria-label="Issue similarity">
+                </progress>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="no-duplicates">
+
+            No saved duplicate suggestions.
+
+        </div>
+
+    {% endif %}
+
+</div>
     <div class="buttons">
 
-        <a href="/dashboard/{{ issue.issue_id }}/edit"
-           class="btn">
-            Edit Issue
-        </a>
+        {% if request.state.user.role == "Administrator"
+              or request.state.user.user_id == issue.user_id %}
+
+            <a href="/dashboard/{{ issue.issue_id }}/edit"
+               class="btn">
+                Edit Issue
+            </a>
+
+        {% endif %}
 
         <a href="/dashboard" class="btn secondary">
             Back to Dashboard

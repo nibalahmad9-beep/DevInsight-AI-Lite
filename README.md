@@ -302,3 +302,61 @@ python ml/train_model.py
 ```bash
 python ml/predict.py
 ```
+---
+
+# Week 6 - AI Integration and Security
+
+## Implemented Features
+
+- Automatic issue classification
+- Machine learning model integration
+- Duplicate issue detection
+- Cosine similarity
+- User registration
+- User login and logout
+- Password hashing
+- JWT authentication
+- Role-based access control
+- Input validation
+
+## Technologies
+
+- FastAPI
+- Scikit-learn
+- TF-IDF
+- Logistic Regression
+- Argon2
+- PyJWT
+- SQLAlchemy
+
+## Source Code
+
+- [AI Service](backend/ai_service.py)
+- [Duplicate Detection](backend/similarity.py)
+- [Security](backend/security.py)
+- [Authentication](backend/auth.py)
+- [Permissions](backend/permissions.py)
+- [Web Integration](backend/web.py)
+
+## Documentation
+
+[Week 6 Documentation](docs/week6/AI_Security.md)
+
+## Application Preview
+
+![Dashboard](docs/week6/screenshots/dashboard.png)
+
+![Duplicate Detection](docs/week6/screenshots/duplicate.png)
+
+## Environment Configuration
+
+Copy .env.example to .env and configure
+a unique private secret key.
+
+Never commit the actual .env file.
+
+## Run Application
+
+```bash
+python -m uvicorn backend.main:app --reload
+```
