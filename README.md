@@ -190,3 +190,49 @@ python -m uvicorn backend.main:app --reload
 ## Swagger UI
 
 http://127.0.0.1:8000/docs
+
+---
+
+# Week 4 - Full-Stack Web Application
+
+## Objective
+
+Develop a responsive web interface connected
+to the existing backend and database.
+
+## Features
+
+- Dashboard statistics
+- Create, view, edit and delete issues
+- Search and filtering
+- Priority sorting
+- Status management
+- Responsive design
+- Form validation
+
+## Frontend
+
+- [HTML Templates](backend/templates/)
+- [CSS Styles](backend/static/style.css)
+
+## Backend Integration
+
+- [Web Routes](backend/web.py)
+
+## Documentation
+
+[Week 4 Documentation](docs/week4/Web_Application.md)
+
+## Application Preview
+
+![Dashboard](docs/week4/screenshots/dashboard.png)
+
+## Run Application
+
+```bash
+python -m uvicorn backend.main:app --reload
+```
+
+Open the application at:
+
+http://127.0.0.1:8000/dashboard

@@ -201,3 +201,26 @@ def delete_issue(
     return {
         "message": "Issue deleted successfully"
     }
+# =====================================
+# Week 4 - Web Application
+# =====================================
+
+from pathlib import Path as FilePath
+
+from fastapi.staticfiles import StaticFiles
+
+from .web import router as web_router
+
+
+# Static Files Directory
+WEB_DIR = FilePath(__file__).resolve().parent
+
+app.mount(
+    "/static",
+    StaticFiles(directory=str(WEB_DIR / "static")),
+    name="static"
+)
+
+
+# Connect Web Pages
+app.include_router(web_router)
