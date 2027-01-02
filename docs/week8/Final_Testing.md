@@ -141,3 +141,22 @@ No automated test failures were detected.
 
 Final browser-based regression testing remains
 necessary to complete release verification.
+## 12. Fresh Clone Verification
+
+The project was cloned from GitHub into a separate
+directory to verify reproducibility.
+
+A new virtual environment was created, dependencies
+were installed and the automated tests were executed.
+
+| Verification | Result |
+|--------------|--------|
+| Repository Cloning | Successful |
+| Virtual Environment Creation | Successful |
+| Dependency Installation | Successful |
+| Automated Tests | 27 Passed |
+| Failed Tests | 0 |
+| Fresh Clone Verification | Passed |
+
+The automated test suite completed successfully
+in the newly created environment.
