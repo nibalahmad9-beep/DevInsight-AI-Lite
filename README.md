@@ -422,3 +422,68 @@ to the main branch.
 
 The free hosting service may experience cold-start
 delays after periods of inactivity.
+# Week 8 - Final Capstone Delivery
+
+## Project Overview
+
+DevInsight AI Lite is an AI-powered software issue
+management system developed during an eight-week
+field training program.
+
+## Student Information
+
+- Name: Nibal Ahmad Saleh Jaber
+- Student ID: 202310540
+- University: Jadara University
+- Major: Software Engineering
+- GitHub: nibalahmad9-beep
+
+## Final Documentation
+
+| Document | Link |
+|----------|------|
+| Final Project Report | [View](docs/week8/Final_Report.md) |
+| Requirements Audit | [View](docs/week8/Requirements_Audit.md) |
+| System Architecture | [View](docs/week8/Architecture.md) |
+| Final Testing | [View](docs/week8/Final_Testing.md) |
+| Model Evaluation | [View](docs/week8/Model_Evaluation.md) |
+| Individual Contribution | [View](docs/week8/Individual_Contribution.md) |
+| Demonstration Guide | [View](docs/week8/Demo_Guide.md) |
+
+## Project Results
+
+| Metric | Result |
+|--------|--------|
+| Automated Tests | 27 Passed |
+| Failed Tests | 0 |
+| Test Pass Rate | 100% |
+| Machine Learning Accuracy | 86.67% |
+| F1 Score | 86.95% |
+| Cloud Deployment | Successful |
+| Data Persistence | Verified |
+
+## Live Application
+
+- [Open Website](https://devinsight-ai-lite-20pc.onrender.com/login)
+- [API Documentation](https://devinsight-ai-lite-20pc.onrender.com/docs)
+- [Health Check](https://devinsight-ai-lite-20pc.onrender.com/health)
+- [GitHub Actions](https://github.com/nibalahmad9-beep/DevInsight-AI-Lite/actions)
+
+## Main Features
+
+- User Authentication and Authorization
+- Issue Management
+- Search and Filtering
+- AI-Based Issue Classification
+- Duplicate Detection
+- Dashboard Statistics
+- Persistent Cloud Database
+- Automated Testing
+- Continuous Integration
+
+## Known Limitations
+
+- Limited machine learning training dataset.
+- Possible AI classification errors.
+- Free hosting cold-start delays.
+- Additional security improvements are recommended.
