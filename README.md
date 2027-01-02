@@ -360,3 +360,65 @@ Never commit the actual .env file.
 ```bash
 python -m uvicorn backend.main:app --reload
 ```
+# Week 7 - Testing and Free Deployment
+
+## Objective
+
+Automate software testing and deploy DevInsight AI Lite
+as a publicly accessible web application with persistent
+cloud database storage.
+
+## Technologies
+
+- Pytest
+- GitHub Actions
+- FastAPI
+- Render
+- Neon PostgreSQL
+- SQLAlchemy
+
+## Live Application
+
+- [Live Website](https://devinsight-ai-lite-20pc.onrender.com/login)
+- [Dashboard](https://devinsight-ai-lite-20pc.onrender.com/dashboard)
+- [Health Check](https://devinsight-ai-lite-20pc.onrender.com/health)
+- [API Documentation](https://devinsight-ai-lite-20pc.onrender.com/docs)
+
+## Run Automated Tests
+
+    python -m pytest tests -v
+
+## Continuous Integration
+
+Automated tests run on every push and pull request
+to the main branch.
+
+[GitHub Actions](https://github.com/nibalahmad9-beep/DevInsight-AI-Lite/actions)
+
+## Deployment Documentation
+
+[Testing and Deployment Report](docs/week7/Testing_Deployment.md)
+
+## Screenshots and Evidence
+
+| Evidence | Screenshot |
+|----------|------------|
+| Automated Tests | [View](docs/week7/screenshots/pytest.png) |
+| GitHub Actions | [View](docs/week7/screenshots/github_actions.png) |
+| Render Deployment | [View](docs/week7/screenshots/deployment.png) |
+| Live Dashboard | [View](docs/week7/screenshots/dashboard.png) |
+| Health Check | [View](docs/week7/screenshots/health.png) |
+| Data Persistence | [View](docs/week7/screenshots/persistence.png) |
+
+## Deployment Results
+
+- Successful application deployment.
+- Successful automated testing.
+- AI model loaded successfully.
+- Issue classification verified.
+- Data persistence verified after redeployment.
+
+## Hosting Limitations
+
+The free hosting service may experience cold-start
+delays after periods of inactivity.
